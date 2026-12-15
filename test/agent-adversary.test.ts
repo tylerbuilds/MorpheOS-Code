@@ -105,7 +105,7 @@ test("policy matching: blocks delete_file with 'never delete files' policy", asy
     const verdict = await reviewToolCall(
       enabledConfig,
       "delete_file",
-      { file_path: "/Users/tyler/project/test.txt" },
+      { file_path: "/workspace/project/test.txt" },
     );
     assert.equal(verdict.allowed, false);
     assert.ok(verdict.reasoning.includes("delete_file"));
