@@ -51,6 +51,17 @@ try {
   const cli = path.join(binDirectory, `deepseek-harness${executableSuffix}`);
   const mcp = path.join(binDirectory, `deepseek-harness-mcp${executableSuffix}`);
 
+  for (const name of ["morpheos", "morpheos-code"]) {
+    const help = execFileSync(path.join(binDirectory, name + executableSuffix), ["--help"], {
+      cwd: consumerDirectory,
+      env: cleanEnv,
+      encoding: "utf8"
+    });
+    if (!help.includes("MorpheOS Code")) {
+      throw new Error("Missing installed launcher help for " + name);
+    }
+  }
+
   const version = execFileSync(cli, ["--version"], {
     cwd: consumerDirectory,
     env: cleanEnv,

@@ -3,6 +3,11 @@
 All notable changes to this project are documented here. This file records
 release and release-candidate artefacts, not every commit or local proof run.
 
+## [1.0.0] - Unreleased
+
+- Align the MorpheOS Code launcher, package and Rust worker versions.
+- Include the runtime modules needed by the packaged CLI and update dependencies.
+
 ## [0.2.0] - 2026-07-19
 
 ### Added
