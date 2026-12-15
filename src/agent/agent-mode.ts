@@ -179,7 +179,7 @@ export const chatOutputSchema = {
   reasoning_content: z.string(),
   tool_calls: z.array(z.object({
     name: z.string(),
-    params: z.record(z.unknown()),
+    params: z.record(z.string(), z.unknown()),
     result: z.string(),
     summary: z.string(),
     error: z.string().optional(),

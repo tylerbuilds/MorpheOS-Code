@@ -9,18 +9,18 @@ import { getApiKey } from "../dist/src/agent/stream.js";
 const STATE_DIR = process.env.DEEPSEEK_HARNESS_STATE_DIR ?? ".state";
 const args = process.argv.slice(2);
 
-function flag(name: string): string | undefined {
+function flag(name) {
   const idx = args.indexOf(`--${name}`);
   return idx >= 0 ? args[idx + 1] : undefined;
 }
 
-function hasFlag(name: string): boolean {
+function hasFlag(name) {
   return args.includes(`--${name}`);
 }
 
-function positionalArgs(): string[] {
+function positionalArgs() {
   const skip = new Set(["--help", "-h", "--list", "--json", "--session", "--model"]);
-  const consumed = new Set<string>();
+  const consumed = new Set();
   for (const name of ["session", "model"]) {
     const idx = args.indexOf(`--${name}`);
     if (idx >= 0) {
